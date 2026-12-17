@@ -1,0 +1,24 @@
+# Supply the internal URL of an existing persistent Render Postgres database.
+services:
+  - type: web
+    name: swiggy-campus-api
+    runtime: python
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python api.py && python -m uvicorn api:app --host 0.0.0.0 --port "$PORT" --no-proxy-headers
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: PROXY_SECRET
+        sync: false
+      - key: SECURE
+        value: "1"
+      - key: DEMO
+        value: "1"
